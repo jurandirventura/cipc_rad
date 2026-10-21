@@ -435,22 +435,22 @@
   "source": "EUMETSAT Sentinel-3B SLSTR L2 AOD",
   "type": "continuous",
   "unit": "AOD",
-  "valid_range": [0.0, 2.0],
+  "valid_range": [0.0, 1.0],
   "vmin": 0.0,
-  "vmax": 2.0,
+  "vmax": 1.0,
   "nodata": -9999,
   "ticks": [
     0.0,
+    0.1,
     0.2,
+    0.3,
     0.4,
+    0.5,
     0.6,
+    0.7,
     0.8,
-    1.0,
-    1.2,
-    1.4,
-    1.6,
-    1.8,
-    2.0
+    0.9,
+    1.0
   ],
   "colors": [
     "#08306B",
@@ -466,4 +466,5 @@
     "#993404"
   ]
 }
+
 }
