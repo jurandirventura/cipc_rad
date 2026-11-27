@@ -542,4 +542,122 @@ GPOSNMC20261104002026110400P.fct.TQ0666L064.grb
 grib_ls -p shortName,typeOfLevel,level \
 GPOSNMC20261104002026110400P.fct.TQ0666L064.grb | sort -u
 
+Resultado esperado
+A alteração preserva as características atuais do processamento:
+    • Não utiliza geoiterator do ecCodes.
+    • Reconstrói a grade usando as informações do GRIB.
+    • Calcula velocidade e direção meteorológica.
+    • Gera superfície e níveis de 1000, 850, 500 e 200 hPa.
+    • Mantém EPSG:4326.
+    • Aplica o recorte tanto nos GeoTIFFs de velocidade quanto nos de direção.
+    • Atualiza o transform geográfico de cada arquivo após o recorte.
+    • Mantém a América do Sul como extensão padrão.
+Uma observação importante: o recorte é aplicado na gravação de cada GeoTIFF, depois da reconstrução e organização da grade. Portanto, não altera os cálculos de vento nem a associação dos componentes U/V.
+
+
+Criaria um grupo de camadas chamado Vento BAM, com:
+
+    Vento superfície
+    Vento 1000 hPa
+    Vento 850 hPa
+    Vento 500 hPa
+    Vento 200 hPa
+    Velocidade do vento (raster)
+
+Para as setas, recomendo:
+
+    Distribuir os vetores em uma grade menos densa que a grade original do BAM.
+    Usar espaçamento configurável, por exemplo, 30 km.
+    Fazer o comprimento das setas variar com a velocidade.
+    Usar uma escala de cores para indicar a intensidade.
+    Ao clicar em uma seta, mostrar velocidade, direção, nível atmosférico e horário.
+
+Não recomendo desenhar uma seta em cada pixel do GeoTIFF: isso deixaria o mapa muito carregado e prejudicaria a interpretação.
+5. Uma melhoria importante no processamento BAM
+
+Eu faria uma pequena evolução no process_bam_wind.py.
+
+Além dos GeoTIFFs de velocidade e direção, geraria também:
+
+    BAM_WIND_U_*.tif: componente zonal (leste-oeste).
+    BAM_WIND_V_*.tif: componente meridional (norte-sul).
+    BAM_WIND_SPEED_*.tif: velocidade.
+    BAM_WIND_DIRECTION_*.tif: direção.
+
+As componentes U e V são particularmente importantes porque representam diretamente o vetor do vento. A partir delas, podemos gerar as setas e, futuramente, linhas de corrente (streamlines).
+
+Um cuidado: a direção meteorológica normalmente indica de onde o vento vem, enquanto a seta no mapa deve apontar para onde ele vai. Precisamos garantir essa conversão para não representar o transporte na direção contrária.
+
+
+
+recomendação final
+
+Para o objetivo científico do CIPC-RAD, eu adotaria:
+
+Aerosol Index Sentinel-5P + setas do vento BAM, com seleção independente dos níveis atmosféricos.
+
+Manteria os GeoTIFFs como produtos de origem e acrescentaria os componentes U/V para produzir a visualização vetorial.
+
+Isso permitiria investigar, por exemplo, se uma pluma de aerossóis identificada sobre a Amazônia apresenta uma trajetória compatível com os ventos em 850 ou 500 hPa, e se existe possibilidade de transporte em direção ao Centro-Oeste, Sudeste ou Oceano Atlântico.
+
+Como evolução futura, podemos acrescentar streamlines animadas, que ajudam a visualizar a estrutura do escoamento atmosférico.
+
+
+1. Novos GeoTIFFs gerados
+
+Agora o processamento gera quatro arquivos para cada nível atmosférico:
+Arquivo	Conteúdo	Unidade
+BAM_WIND_U_*	Componente zonal (leste/oeste)	m/s
+BAM_WIND_V_*	Componente meridional (norte/sul)	m/s
+BAM_WIND_SPEED_*	Velocidade do vento	m/s
+BAM_WIND_DIRECTION_*	Direção meteorológica (de onde vem o vento)	graus
+
+Os componentes U e V serão utilizados futuramente para desenhar as setas no Leaflet. Assim, não precisaremos calcular os vetores a partir da direção meteorológica.
+2. Correção da reconstrução da grade
+
+Incluí uma verificação da inconsistência encontrada no GRIB:
+
+    jScansPositively=0;
+    latitude inicial -90°;
+    latitude final +90°.
+
+Quando a direção indicada pelos extremos diverge da flag de varredura, o script registra um aviso e utiliza os extremos para reconstruir o eixo de latitude. A ordem dos valores é preservada e os arrays são organizados geograficamente antes da gravação.
+
+Essa divergência precisa ser validada com o resultado do processamento, pois os metadados do GRIB são contraditórios. A documentação do ECMWF descreve o significado das flags de varredura. 
+
+
+
+python src/processing/bam/process_bam_wind.py \
+/home/jurandir/cipc_data/BAM/2026/11/04/00/GPOSNMC20261104002026110400P.inz.TQ0666L064.grb \
+--output-dir /home/jurandir/cipc_output/geotiff/BAM/WIND \
+--overwrite \
+--verbose
+
+5. Testes realizados
+
+Verifiquei:
+
+    Compilação sintática do Python.
+    Recorte de um raster de teste.
+    Georreferenciamento do GeoTIFF.
+    Convenção da direção meteorológica.
+    Reconstrução da grade com os metadados informados do BAM.
+
+
+
+Próxima etapa: integração com o Leaflet
+
+Minha sugestão é implementar:
+
+    Grupo de camadas Vento BAM.
+    Seleção do nível: superfície, 1000, 850, 500 ou 200 hPa.
+    Setas indicando a direção do deslocamento do vento.
+    Comprimento das setas proporcional à velocidade.
+    Cores indicando a intensidade do vento.
+    Consulta dos valores ao clicar em uma seta.
+
+Assim poderemos sobrepor o vento ao Aerosol Index do Sentinel-5P e comparar visualmente a direção do transporte atmosférico.
+
+Um detalhe importante: vamos utilizar U e V para desenhar as setas, evitando a inversão de direção que pode ocorrer ao interpretar diretamente a direção meteorológica.
+
 
