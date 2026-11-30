@@ -465,6 +465,103 @@
     "#CC4C02",
     "#993404"
   ]
+},
+
+,
+"BAM_WIND_SPEED": {
+    "title": "Velocidade do vento - Modelo BAM",
+    "short_name": "BAM Wind Speed",
+    "description": "Magnitude do vetor vento calculada a partir das componentes U e V do modelo BAM do CPTEC/INPE.",
+    "source": "CPTEC/INPE - Modelo BAM",
+    "type": "continuous",
+    "unit": "m/s",
+    "valid_range": [0, 60],
+    "vmin": 0,
+    "vmax": 60,
+    "nodata": -9999,
+    "ticks": [0, 5, 10, 15, 20, 30, 40, 50, 60],
+    "colors": [
+        "#FFFFFF",
+        "#BFEFFF",
+        "#00BFFF",
+        "#0000FF",
+        "#00AA00",
+        "#FFFF00",
+        "#FF9900",
+        "#FF0000",
+        "#800000"
+    ]
+},
+
+"BAM_WIND_DIRECTION": {
+    "title": "Direção do vento - Modelo BAM",
+    "short_name": "BAM Wind Direction",
+    "description": "Direção meteorológica do vento em graus, no sentido horário a partir do norte.",
+    "source": "CPTEC/INPE - Modelo BAM",
+    "type": "continuous",
+    "unit": "graus",
+    "valid_range": [0, 360],
+    "vmin": 0,
+    "vmax": 360,
+    "nodata": -9999,
+    "ticks": [0, 45, 90, 135, 180, 225, 270, 315, 360],
+    "colors": [
+        "#d73027",
+        "#fdae61",
+        "#ffffbf",
+        "#abd9e9",
+        "#2c7bb6",
+        "#abd9e9",
+        "#ffffbf",
+        "#fdae61",
+        "#d73027"
+    ]
+},
+
+"BAM_WIND_U": {
+    "title": "Componente zonal U do vento - Modelo BAM",
+    "short_name": "BAM Wind U",
+    "description": "Componente zonal do vento. Valores positivos indicam vento para leste e negativos para oeste.",
+    "source": "CPTEC/INPE - Modelo BAM",
+    "type": "continuous",
+    "unit": "m/s",
+    "valid_range": [-60, 60],
+    "vmin": -60,
+    "vmax": 60,
+    "nodata": -9999,
+    "ticks": [-60, -40, -20, 0, 20, 40, 60],
+    "colors": [
+        "#313695",
+        "#4575b4",
+        "#abd9e9",
+        "#ffffbf",
+        "#fdae61",
+        "#f46d43",
+        "#a50026"
+    ]
+},
+
+"BAM_WIND_V": {
+    "title": "Componente meridional V do vento - Modelo BAM",
+    "short_name": "BAM Wind V",
+    "description": "Componente meridional do vento. Valores positivos indicam vento para norte e negativos para sul.",
+    "source": "CPTEC/INPE - Modelo BAM",
+    "type": "continuous",
+    "unit": "m/s",
+    "valid_range": [-60, 60],
+    "vmin": -60,
+    "vmax": 60,
+    "nodata": -9999,
+    "ticks": [-60, -40, -20, 0, 20, 40, 60],
+    "colors": [
+        "#313695",
+        "#4575b4",
+        "#abd9e9",
+        "#ffffbf",
+        "#fdae61",
+        "#f46d43",
+        "#a50026"
+    ]
 }
 
 }
