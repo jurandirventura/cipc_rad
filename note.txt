@@ -660,4 +660,44 @@ Assim poderemos sobrepor o vento ao Aerosol Index do Sentinel-5P e comparar visu
 
 Um detalhe importante: vamos utilizar U e V para desenhar as setas, evitando a inversão de direção que pode ocorrer ao interpretar diretamente a direção meteorológica.
 
+Nova estrutura de saída para os produtos de vento do modelo BAM
+
+O diretório padrão agora é /home/jurandir/cipc_output/geotiff/.
+geotiff/
+├── BAM_WIND_DIRECTION/
+│   └── 2026/
+│       └── 20261104/
+│           └── BAM_WIND_DIRECTION_200hPa_2026110400.tif
+│
+├── BAM_WIND_SPEED/
+│   └── 2026/
+│       └── 20261104/
+│           └── BAM_WIND_SPEED_200hPa_2026110400.tif
+│
+├── BAM_WIND_U/
+│   └── 2026/
+│       └── 20261104/
+│           └── BAM_WIND_U_200hPa_2026110400.tif
+│
+└── BAM_WIND_V/
+    └── 2026/
+        └── 20261104/
+            └── BAM_WIND_V_200hPa_2026110400.tif
+
+
+
+Grade original BAM:
+Resolução aproximada: 0.18000° x 0.18000°
+
+GeoTIFF gravado: BAM_WIND_SPEED_850hPa_2026110400.tif
+
+Dimensões finais: 306 colunas x 417 linhas
+Resolução final: 0.180000° x 0.180000°
+Extensão geográfica:
+  Oeste=-85.0000
+  Sul=-60.0000
+  Leste=-30.0000
+  Norte=15.0000
+
+Sistema de referência: EPSG:4326
 

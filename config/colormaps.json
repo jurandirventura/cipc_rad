@@ -467,7 +467,6 @@
   ]
 },
 
-,
 "BAM_WIND_SPEED": {
     "title": "Velocidade do vento - Modelo BAM",
     "short_name": "BAM Wind Speed",
