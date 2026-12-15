@@ -701,3 +701,88 @@ Extensão geográfica:
 
 Sistema de referência: EPSG:4326
 
+Vamos implementar o FRP como um novo módulo de aquisição do Sentinel-3 SLSTR Level-2 Fire Radiative Power, mantendo a organização dos módulos já existentes no cipc_rad.
+
+A identificação do produto já está confirmada: no catálogo do Copernicus Data Space, o tipo de produto é SL_2_FRP___, com produtos individuais identificados como S3A_SL_2_FRP... e S3B_SL_2_FRP.... A busca e o download podem ser feitos pela API OData do próprio Copernicus Data Space, seguindo a mesma abordagem de autenticação e catálogo usada no módulo Sentinel-5P.
+
+Há um detalhe no endereço que você enviou: o parâmetro datasetId=S2_L2A_CDAS identifica Sentinel-2 L2A, não o FRP do Sentinel-3. Portanto, vou usar o tipo oficial SL_2_FRP___ como referência para a aquisição, em vez de tomar esse parâmetro da URL como identificação do produto.
+
+O FRP é distribuído em pacotes SAFE (.SEN3), contendo arquivos NetCDF com os focos detectados e seus atributos. Assim, nesta primeira etapa, o módulo fará busca, seleção e download dos produtos originais. A junção das passagens diárias, o recorte da América do Sul e a conversão para GeoTIFF serão uma segunda etapa de processamento. 
+
+
+Módulo criado
+
+Ele contempla:
+
+    S3A_FRP: somente Sentinel-3A.
+    S3B_FRP: somente Sentinel-3B.
+    S3AB_FRP: Sentinel-3A e Sentinel-3B.
+    Período inicial e final, com data final inclusiva.
+    Busca espacial pela BBOX da América do Sul.
+    Autenticação CDSE com CDSE_USER e CDSE_PASS do .env.
+    Paginação dos resultados do catálogo.
+    Verificação de arquivos já existentes.
+    Opções --list-only, --dry-run e --overwrite.
+    Download dos produtos originais em arquivos ZIP.
+
+1. Instalar no CIPC_RAD
+
+Copie o arquivo para:
+
+~/cipc_rad/src/download/download_product_sentinel_3_frp.py
+
+O módulo utiliza DATA_DIR de src.config.settings, seguindo a organização do projeto.
+
+Dependências:
+
+pip install requests python-dotenv
+
+As credenciais devem estar no .env:
+CDSE_USER=seu_usuario
+CDSE_PASS=sua_senha
+2. Primeiro teste: listar produtos
+
+Sugiro começar com um único dia, por exemplo 23/08/2024:
+
+python src/download/download_product_sentinel_3_frp.py \
+    S3AB_FRP \
+    2024-08-23 \
+    2024-08-23 \
+    --list-only
+
+Se a consulta retornar produtos, faça o download:
+
+python src/download/download_product_sentinel_3_frp.py \
+    S3AB_FRP \
+    2024-08-23 \
+    2024-08-23
+
+3. Organização dos arquivos
+
+O módulo grava os arquivos separadamente por satélite e ano:
+
+
+cipc_data/
+└── L2/
+    ├── S3A_FRP/
+    │   └── 2024/
+    │       └── S3A_SL_2_FRP....zip
+    │
+    └── S3B_FRP/
+        └── 2024/
+            └── S3B_SL_2_FRP....zip
+
+próxima etapa é criar:
+
+src/processing/sentinel_3/process_sentinel_3_frp.py
+
+O fluxo será:
+
+    Descompactar e ler os produtos .SEN3.
+    Extrair os focos e seus atributos FRP.
+    Reunir as passagens do Sentinel-3A e Sentinel-3B por dia.
+    Recortar os dados para a América do Sul.
+    Gerar GeoTIFF georreferenciado.
+    Organizar os resultados por data para leitura no cipc_rad_web com Leaflet.
+
+
