@@ -561,6 +561,70 @@
         "#f46d43",
         "#a50026"
     ]
+},
+
+"S3_FRP_MWIR": {
+    "title": "Sentinel-3 FRP MWIR (1 km)",
+    "short_name": "FRP MWIR",
+    "description": "Fire Radiative Power agregado por célula a partir das detecções MWIR do Sentinel-3 SLSTR. Os valores representam a soma do FRP em cada célula.",
+    "source": "Copernicus Sentinel-3A/B SLSTR Level-2 FRP",
+    "type": "continuous",
+    "unit": "MW",
+    "valid_range": [
+      0,
+      1000
+    ],
+    "vmin": 0,
+    "vmax": 50,
+    "nodata": -9999,
+    "ticks": [
+      0,
+      25,
+      50,
+      100,
+      150,
+      200
+    ],
+    "colors": [
+      "#FFFF00",
+      "#FFCC00",
+      "#FF8000",
+      "#FF0000",
+      "#CC0000",
+      "#660000"
+    ]
+},
+
+"S3_FRP_SWIR": {
+    "title": "Sentinel-3 FRP SWIR (500 m)",
+    "short_name": "FRP SWIR",
+    "description": "Fire Radiative Power agregado por célula a partir das detecções SWIR do Sentinel-3 SLSTR. Os valores representam a soma do FRP em cada célula.",
+    "source": "Copernicus Sentinel-3A/B SLSTR Level-2 FRP",
+    "type": "continuous",
+    "unit": "MW",
+    "valid_range": [
+      0,
+      1000
+    ],
+    "vmin": 0,
+    "vmax": 1200,
+    "nodata": -9999,
+    "ticks": [
+      0,
+      25,
+      50,
+      100,
+      150,
+      200
+    ],
+    "colors": [
+      "#FFFFB2",
+      "#FECC5C",
+      "#FD8D3C",
+      "#F03B20",
+      "#BD0026",
+      "#67000D"
+    ]
+  }
 }
 
-}
